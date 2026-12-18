@@ -1,0 +1,175 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogCard from '../../components/BlogCard.astro';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const featured = posts.find((p) => p.data.featured) ?? posts[0];
+const rest = posts.filter((p) => p !== featured);
+
+const categories = ['All', 'Build Logs', 'Design & Craft', 'Releases', 'Open Source'] as const;
+---
+
+<BaseLayout
+  title="Blog"
+  description="Notes on building practical software, release updates, and the ideas behind the damt.xyz apps."
+>
+  <section class="blog-index section container">
+    <header class="blog-index__header">
+      <h1 class="blog-index__title">Blog</h1>
+      <p class="blog-index__intro">
+        Notes on building practical software, release updates, and what changed
+        after real use.
+      </p>
+    </header>
+
+    <div class="blog-index__featured">
+      {featured && <BlogCard post={featured} featured />}
+    </div>
+
+    <div class="blog-index__filters" role="group" aria-label="Filter posts by category">
+      {categories.map((cat, i) => (
+        <button
+          type="button"
+          class:list={['chip', 'cat-chip', { 'cat-chip--active': i === 0 }]}
+          data-category={cat}
+          aria-pressed={i === 0 ? 'true' : 'false'}
+        >
+          {cat}
+        </button>
+      ))}
+    </div>
+
+    <div
+      class:list={['blog-index__grid', { 'blog-index__grid--two': rest.length === 2 }]}
+      data-blog-grid
+    >
+      {rest.map((post) => (
+        <div class="blog-index__cell" data-post data-category={post.data.category}>
+          <BlogCard post={post} />
+        </div>
+      ))}
+    </div>
+
+    <p class="blog-index__empty" data-blog-empty hidden>
+      No posts in this category yet. More notes land here as releases ship.
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .blog-index__header {
+    max-width: 60ch;
+    margin-bottom: 2.4rem;
+  }
+  .blog-index__title {
+    margin: 0 0 0.85rem 0;
+  }
+  .blog-index__intro {
+    margin: 0;
+    color: var(--ink-secondary);
+    font-size: 1.06rem;
+    line-height: 1.62;
+  }
+
+  .blog-index__featured {
+    margin-bottom: 2.2rem;
+  }
+
+  .blog-index__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .cat-chip {
+    cursor: pointer;
+    height: 32px;
+    padding: 0 0.92rem;
+    font-size: 0.75rem;
+    background: var(--surface-elevated);
+    transition: border-radius var(--dur-fast) var(--ease-spring-snappy),
+      background-color var(--dur-fast) var(--ease-spring-snappy),
+      border-color var(--dur-fast) var(--ease-spring-snappy),
+      color var(--dur-fast) var(--ease-spring-snappy),
+      transform var(--dur-fast) var(--ease-spring-snappy);
+  }
+  .cat-chip:hover {
+    transform: translateY(-1px);
+    border-color: var(--border-strong);
+    color: var(--ink-primary);
+  }
+  .cat-chip:active {
+    border-radius: 12px;
+    transform: scale(0.95);
+  }
+  .cat-chip--active {
+    background: var(--ink-primary);
+    color: var(--surface-canvas);
+    border-color: transparent;
+    border-radius: 12px;
+  }
+  .cat-chip--active:hover {
+    color: var(--surface-canvas);
+  }
+
+  .blog-index__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    align-items: stretch;
+  }
+  .blog-index__grid--two {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .blog-index__cell {
+    display: flex;
+    min-width: 0;
+    height: 100%;
+  }
+
+  .blog-index__empty {
+    margin-top: 1.4rem;
+    color: var(--ink-muted);
+  }
+
+  @media (max-width: 960px) {
+    .blog-index__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 680px) {
+    .blog-index__grid,
+    .blog-index__grid--two {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  const chips = document.querySelectorAll<HTMLButtonElement>('.cat-chip');
+  const cells = Array.from(document.querySelectorAll<HTMLElement>('[data-post]'));
+  const empty = document.querySelector<HTMLElement>('[data-blog-empty]');
+
+  chips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const cat = chip.dataset.category ?? 'All';
+      chips.forEach((c) => {
+        const active = c === chip;
+        c.classList.toggle('cat-chip--active', active);
+        c.setAttribute('aria-pressed', String(active));
+      });
+      let visible = 0;
+      cells.forEach((cell) => {
+        const match = cat === 'All' || cell.dataset.category === cat;
+        cell.style.display = match ? '' : 'none';
+        if (match) visible++;
+      });
+      if (empty) empty.hidden = visible !== 0;
+    });
+  });
+</script>

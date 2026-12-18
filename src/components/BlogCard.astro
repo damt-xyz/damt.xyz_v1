@@ -1,0 +1,245 @@
+---
+// BlogCard: calm editorial publication card with strict equal-height layout
+// and real editorial cover imagery on featured cards. Zero green default tags.
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  /** Wide horizontal featured layout (used once on /blog). */
+  featured?: boolean;
+}
+
+const { post, featured = false } = Astro.props;
+const d = post.data;
+
+const dateFmt = d.pubDate.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'short',
+  day: 'numeric',
+});
+
+const words = (post.body ?? '').trim().split(/\s+/).length;
+const minutes = Math.max(2, Math.round(words / 220));
+---
+
+<a
+  class:list={['blog-card', 'card', { 'blog-card--featured': featured }]}
+  href={`/blog/${post.id}/`}
+>
+  {featured ? (
+    <>
+      <div class="blog-card__featured-main">
+        <div class="blog-card__meta">
+          <span class="chip">{d.category}</span>
+          <span class="blog-card__meta-text">{dateFmt} · {minutes} min read</span>
+        </div>
+        <h2 class="blog-card__title">{d.title}</h2>
+        <p class="blog-card__excerpt">{d.description}</p>
+        <span class="blog-card__cta">
+          Read article <span class="blog-card__arrow" aria-hidden="true">→</span>
+        </span>
+      </div>
+      {d.coverImage && (
+        <div class="blog-card__media">
+          <img
+            src={d.coverImage}
+            alt={d.coverAlt ?? ''}
+            width="1400"
+            height="788"
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+      )}
+    </>
+  ) : (
+    <>
+      {d.coverImage && (
+        <div class="blog-card__thumb">
+          <img
+            src={d.coverImage}
+            alt={d.coverAlt ?? ''}
+            width="1400"
+            height="788"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      )}
+      <div class="blog-card__body">
+        <div class="blog-card__meta">
+          <span class="chip">{d.category}</span>
+          <span class="blog-card__meta-text">{dateFmt} · {minutes} min read</span>
+        </div>
+
+        <h3 class="blog-card__title">{d.title}</h3>
+        <p class="blog-card__excerpt">{d.description}</p>
+
+        <div class="blog-card__foot">
+          <span class="blog-card__cta">
+            Read article <span class="blog-card__arrow" aria-hidden="true">→</span>
+          </span>
+        </div>
+      </div>
+    </>
+  )}
+</a>
+
+<style>
+  .blog-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 0.9rem;
+    text-decoration: none;
+    color: inherit;
+    height: 100%;
+    width: 100%;
+    min-width: 0;
+  }
+  .blog-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--border-strong);
+  }
+
+  .blog-card__thumb {
+    border-radius: var(--radius-inner);
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    aspect-ratio: 16 / 9.5;
+    background: var(--surface-container-low);
+    flex-shrink: 0;
+  }
+  .blog-card__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform var(--dur-slow) var(--ease-spring-gentle);
+  }
+  .blog-card:hover .blog-card__thumb img {
+    transform: scale(1.03);
+  }
+
+  .blog-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    padding: 1.05rem 0.65rem 0.65rem;
+    flex: 1;
+  }
+
+  .blog-card__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+  .blog-card__meta-text {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+  }
+
+  .blog-card__title {
+    font-size: 1.24rem;
+    line-height: 1.24;
+    letter-spacing: -0.02em;
+    margin: 0;
+    color: var(--ink-primary);
+  }
+
+  .blog-card__excerpt {
+    margin: 0;
+    color: var(--ink-secondary);
+    font-size: 0.94rem;
+    line-height: 1.64;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .blog-card__foot {
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .blog-card__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+  }
+  .blog-card__arrow {
+    transition: transform var(--dur-fast) var(--ease-spring-snappy);
+  }
+  .blog-card:hover .blog-card__arrow {
+    transform: translateX(4px);
+  }
+
+  /* Featured wide editorial card with real cover image (/blog top post) */
+  .blog-card--featured {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: 2rem;
+    padding: 1.5rem;
+    align-items: center;
+  }
+  .blog-card--featured .blog-card__featured-main {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 0.5rem 0.5rem 0.5rem 0.75rem;
+  }
+  .blog-card--featured .blog-card__meta {
+    justify-content: flex-start;
+  }
+  .blog-card--featured .blog-card__title {
+    font-size: clamp(1.65rem, 2.5vw, 2.25rem);
+    line-height: 1.1;
+    letter-spacing: -0.028em;
+  }
+  .blog-card--featured .blog-card__excerpt {
+    display: block;
+    -webkit-line-clamp: unset;
+    font-size: 0.98rem;
+  }
+  .blog-card--featured .blog-card__cta {
+    margin-top: 0.35rem;
+  }
+
+  .blog-card__media {
+    border-radius: var(--radius-inner);
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    aspect-ratio: 16 / 10;
+    background: var(--surface-container-low);
+  }
+  .blog-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform var(--dur-slow) var(--ease-spring-gentle);
+  }
+  .blog-card--featured:hover .blog-card__media img {
+    transform: scale(1.025);
+  }
+
+  @media (max-width: 860px) {
+    .blog-card--featured {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      padding: 1.25rem;
+    }
+    .blog-card--featured .blog-card__featured-main {
+      padding: 0.25rem;
+    }
+  }
+</style>

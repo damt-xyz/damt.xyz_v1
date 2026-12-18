@@ -1,0 +1,119 @@
+---
+// Theme toggle: centered 38x38 circular tactile control matching the navbar
+// GitHub icon button. Smooth spring rotation + crossfade between Sun and Moon
+// with zero overflow or misaligned tracks.
+const label = 'Toggle light and dark theme';
+---
+
+<button type="button" class="theme-toggle" data-theme-toggle aria-label={label} title={label}>
+  <span class="theme-toggle__icons" aria-hidden="true">
+    {/* Sun (visible in light mode) */}
+    <svg
+      class="theme-toggle__icon theme-toggle__icon--sun"
+      viewBox="0 0 24 24"
+      width="17"
+      height="17"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <circle cx="12" cy="12" r="4"></circle>
+      <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"></path>
+    </svg>
+    {/* Moon (visible in dark mode) */}
+    <svg
+      class="theme-toggle__icon theme-toggle__icon--moon"
+      viewBox="0 0 24 24"
+      width="16"
+      height="16"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M20.4 14.2A8.5 8.5 0 0 1 9.8 3.6a8.5 8.5 0 1 0 10.6 10.6Z"></path>
+    </svg>
+  </span>
+</button>
+
+<style>
+  .theme-toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-subtle);
+    background: var(--surface-elevated);
+    color: var(--ink-secondary);
+    cursor: pointer;
+    transition: border-color var(--dur-fast) var(--ease-spring-snappy),
+      color var(--dur-fast) var(--ease-spring-snappy),
+      border-radius var(--dur-fast) var(--ease-spring-snappy),
+      transform var(--dur-fast) var(--ease-spring-snappy);
+  }
+  .theme-toggle:hover {
+    color: var(--ink-primary);
+    border-color: var(--border-strong);
+    transform: translateY(-1px);
+  }
+  .theme-toggle:active {
+    transform: scale(0.94);
+    border-radius: 12px;
+  }
+
+  .theme-toggle__icons {
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+  }
+
+  .theme-toggle__icon {
+    grid-area: 1 / 1;
+    display: block;
+    transition: transform var(--dur-medium) var(--ease-spring-snappy),
+      opacity var(--dur-fast) var(--ease-spring-gentle);
+  }
+
+  .theme-toggle__icon--sun {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+  .theme-toggle__icon--moon {
+    opacity: 0;
+    transform: rotate(-70deg) scale(0.5);
+  }
+
+  :global([data-theme='dark']) .theme-toggle__icon--sun {
+    opacity: 0;
+    transform: rotate(70deg) scale(0.5);
+  }
+  :global([data-theme='dark']) .theme-toggle__icon--moon {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+</style>
+
+<script>
+  const btn = document.querySelector('[data-theme-toggle]');
+  btn?.addEventListener('click', () => {
+    const root = document.documentElement;
+    const current = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    const next = current === 'dark' ? 'light' : 'dark';
+
+    root.setAttribute('data-theme', next);
+    try {
+      localStorage.setItem('damt-theme', next);
+    } catch {
+      /* storage unavailable: apply for this session only */
+    }
+
+    // Let embedded third-party widgets (Cloudflare Turnstile) restyle.
+    window.dispatchEvent(new CustomEvent('damt:theme-change', { detail: { theme: next } }));
+  });
+</script>

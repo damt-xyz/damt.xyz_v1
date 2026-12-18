@@ -1,0 +1,185 @@
+﻿---
+import '../styles/global.css';
+
+// Self-hosted fonts: zero external Google Fonts latency.
+import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource/dm-sans/400.css';
+import '@fontsource/dm-sans/500.css';
+import '@fontsource/dm-sans/600.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Hide the reading-progress rail (e.g. on the homepage). */
+  hideProgress?: boolean;
+  /** Optional custom Open Graph image path (defaults to /og-damt.jpg). */
+  ogImage?: string;
+  /** Optional og:type override (e.g. "article" for blog posts). */
+  ogType?: 'website' | 'article';
+  /** Optional page-specific JSON-LD object(s) to append to structured data. */
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const DEFAULT_DESCRIPTION =
+  'damt.xyz builds practical, local-first desktop and command-line software for Windows, Linux, and macOS.';
+
+const {
+  title,
+  description = DEFAULT_DESCRIPTION,
+  hideProgress = false,
+  ogImage: ogImageProp = '/og-damt.jpg',
+  ogType = 'website',
+  jsonLd,
+} = Astro.props;
+
+const fullTitle = title === 'damt.xyz' ? title : `${title} · damt.xyz`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(ogImageProp, Astro.site);
+
+// Global Organization + WebSite JSON-LD so search engines and AI crawlers
+// accurately categorize damt.xyz and its software ecosystem.
+const baseGraph: Record<string, unknown>[] = [
+  {
+    '@type': 'Organization',
+    '@id': 'https://damt.xyz/#organization',
+    name: 'damt.xyz',
+    url: 'https://damt.xyz/',
+    logo: 'https://damt.xyz/brand/damt-logo-avatar-light-1024.png',
+    description: DEFAULT_DESCRIPTION,
+    founder: {
+      '@type': 'Person',
+      name: 'Daniel Mevit',
+      url: 'https://github.com/danielmevit/',
+    },
+    sameAs: [
+      'https://github.com/damt-xyz',
+      'https://apps.microsoft.com/search/publisher?name=damt.xyz&hl=en-US',
+    ],
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        contactType: 'technical support',
+        email: 'support@damt.xyz',
+        url: 'https://damt.xyz/contact/',
+      },
+      {
+        '@type': 'ContactPoint',
+        contactType: 'customer support',
+        email: 'contact@damt.xyz',
+        url: 'https://damt.xyz/contact/',
+      },
+    ],
+  },
+  {
+    '@type': 'WebSite',
+    '@id': 'https://damt.xyz/#website',
+    url: 'https://damt.xyz/',
+    name: 'damt.xyz',
+    description: DEFAULT_DESCRIPTION,
+    publisher: { '@id': 'https://damt.xyz/#organization' },
+    inLanguage: 'en',
+  },
+];
+
+const extraNodes = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [...baseGraph, ...extraNodes],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+	<meta name="seznam-wmt" content="XKytp6VkyFzqt4nTYTg1N4UWqu0nrbL6" />
+	<meta name="naver-site-verification" content="81baf7d32dee42a489a680d18e3e929db3c51eff" />
+
+
+    {/* Zero-FOUC theme init: runs before first paint. */}
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.getItem('damt-theme');
+          if (stored === 'light' || stored === 'dark') {
+            document.documentElement.setAttribute('data-theme', stored);
+          } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+          }
+        } catch (e) {
+          /* private mode / disabled storage: stay with the light default */
+        }
+      })();
+    </script>
+
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="author" content="damt.xyz" />
+    <meta name="theme-color" content="#FAF9F5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0E0E10" media="(prefers-color-scheme: dark)" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" title="damt.xyz blog" href={new URL('/rss.xml', Astro.site)} />
+    <link rel="alternate" type="text/plain" title="LLM Documentation" href={new URL('/llms.txt', Astro.site)} />
+    <link rel="sitemap" href={new URL('/sitemap-index.xml', Astro.site)} />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="damt.xyz" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    {!hideProgress && <div class="progress-rail" aria-hidden="true"></div>}
+
+    <Header />
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <Footer />
+
+    <script>
+      const reveals = Array.from(document.querySelectorAll('.reveal'));
+      reveals.forEach((el, i) => (el as HTMLElement).style.setProperty('--i', String(i % 6)));
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                io.unobserve(entry.target);
+              }
+            }
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }
+        );
+        reveals.forEach((el) => io.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add('is-visible'));
+      }
+    </script>
+  </body>
+</html>

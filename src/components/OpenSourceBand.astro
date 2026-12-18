@@ -1,0 +1,138 @@
+---
+// OpenSourceBand: calm, non-performative ethos section about building viable
+// everyday software and carrying forward the spirit of the open-source community.
+---
+
+<section class="principles section" aria-labelledby="principles-title">
+  <div class="container">
+    <header class="principles__header">
+      <h2 id="principles-title" class="principles__title">Why these tools exist</h2>
+      <p class="principles__sub">
+        Good utility software should simply feel like a good thing to have on your
+        machine. We build practical, viable apps and carry forward the spirit of
+        sharing source code so people can look inside, adjust what they need, and
+        keep the craft moving.
+      </p>
+    </header>
+
+    <div class="principles__grid">
+      <article class="principle-card card">
+        <span class="principle-card__num" aria-hidden="true">01</span>
+        <h3 class="principle-card__name">Viable everyday tools</h3>
+        <p class="principle-card__text">
+          Each app is built to solve one real job well: fast to open, calm while
+          you work, and comfortable running straight on your own computer without
+          unnecessary accounts or clutter.
+        </p>
+      </article>
+
+      <article class="principle-card card">
+        <span class="principle-card__num" aria-hidden="true">02</span>
+        <h3 class="principle-card__name">Carrying the torch forward</h3>
+        <p class="principle-card__text">
+          Most of what we learned came from software generous people shared
+          publicly. Keeping code open where it makes sense continues that spirit
+          so anyone can inspect, learn from, or adapt a tool to fit their work.
+        </p>
+      </article>
+
+      <article class="principle-card card">
+        <span class="principle-card__num" aria-hidden="true">03</span>
+        <h3 class="principle-card__name">Good that they are here</h3>
+        <p class="principle-card__text">
+          Some apps stay completely open, others may also ship as paid Store
+          releases to keep the work sustainable. Either way, the bar is the same:
+          dependable software you are genuinely glad exists.
+        </p>
+      </article>
+    </div>
+
+    <div class="principles__actions">
+      <a class="btn btn-primary" href="/about">About damt.xyz</a>
+      <a class="btn btn-secondary" href="/blog">Read the blog</a>
+      <a class="btn btn-quiet" href="/contact">Get in touch</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .principles {
+    background: var(--surface-canvas);
+    border-block: 1px solid var(--border-subtle);
+    transition: background-color var(--dur-medium) var(--ease-spring-gentle);
+  }
+
+  .principles__header {
+    max-width: 62ch;
+    margin-bottom: 2.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  .principles__title {
+    margin: 0;
+  }
+  .principles__sub {
+    margin: 0;
+    color: var(--ink-secondary);
+    font-size: 1.04rem;
+    line-height: 1.65;
+  }
+
+  .principles__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    align-items: stretch;
+  }
+  .principles__grid > * {
+    min-width: 0;
+  }
+
+  .principle-card {
+    padding: 1.8rem 1.7rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    height: 100%;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .principle-card__num {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .principle-card__name {
+    margin: 0;
+    font-size: 1.2rem;
+    line-height: 1.22;
+  }
+
+  .principle-card__text {
+    margin: 0;
+    color: var(--ink-secondary);
+    font-size: 0.94rem;
+    line-height: 1.66;
+    flex: 1;
+  }
+
+  .principles__actions {
+    margin-top: 2.1rem;
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  @media (max-width: 900px) {
+    .principles__grid {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+  }
+</style>

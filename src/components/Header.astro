@@ -1,0 +1,386 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+
+// Header: floating translucent pill bar on desktop; clean brand + ThemeToggle +
+// accessible collapsible menu drawer on mobile so every device (<360px to 1440px+)
+// stays uncluttered and readable without hiding the brand wordmark.
+const links = [
+  { href: '/#tools', label: 'Tools', match: '/#tools' },
+  { href: '/blog', label: 'Blog', match: '/blog' },
+  { href: '/about', label: 'About', match: '/about' },
+  { href: '/contact', label: 'Contact', match: '/contact' },
+];
+
+const path = Astro.url.pathname;
+
+const isActive = (match: string) => {
+  const clean = path.replace(/\/$/, '') || '/';
+  if (match === '/#tools') return clean === '/';
+  return clean.startsWith(match);
+};
+---
+
+<header class="site-header">
+  <div class="container header-wrap">
+    <nav class="nav" aria-label="Primary">
+      <a class="nav__brand" href="/" aria-label="damt.xyz home">
+        <img src="/favicon.svg" width="26" height="26" alt="" fetchpriority="high" />
+        <span class="nav__wordmark">damt<span class="nav__tld">.xyz</span></span>
+      </a>
+
+      <ul class="nav__links" role="list">
+        {links.map((link) => (
+          <li>
+            <a
+              class:list={['nav__link', { 'nav__link--current': isActive(link.match) }]}
+              href={link.href}
+              aria-current={isActive(link.match) ? 'page' : undefined}
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <div class="nav__actions">
+        <a
+          class="nav__icon-btn nav__github"
+          href="https://github.com/damt-xyz"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="damt.xyz on GitHub"
+          title="GitHub"
+        >
+          <svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true" fill="currentColor">
+            <path
+              d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
+            ></path>
+          </svg>
+        </a>
+
+        <ThemeToggle />
+
+        <button
+          type="button"
+          class="nav__icon-btn nav__menu-btn"
+          data-menu-toggle
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Toggle navigation menu"
+        >
+          <span class="nav__burger" aria-hidden="true">
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </nav>
+
+    {/* Mobile navigation drawer (< 768px) */}
+    <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+      <ul class="mobile-menu__list" role="list">
+        {links.map((link) => (
+          <li>
+            <a
+              class:list={['mobile-menu__link', { 'mobile-menu__link--current': isActive(link.match) }]}
+              href={link.href}
+              aria-current={isActive(link.match) ? 'page' : undefined}
+              data-mobile-link
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="mobile-menu__foot">
+        <a
+          class="mobile-menu__ext"
+          href="https://github.com/damt-xyz"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>GitHub</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a class="mobile-menu__ext" href="mailto:contact@damt.xyz">
+          <span>contact@damt.xyz</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 12px;
+    z-index: 50;
+  }
+
+  .header-wrap {
+    position: relative;
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 56px;
+    padding: 0.45rem 0.75rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-subtle);
+    background: var(--surface-glass);
+    backdrop-filter: blur(20px) saturate(1.3);
+    -webkit-backdrop-filter: blur(20px) saturate(1.3);
+    box-shadow: var(--shadow-card);
+    transition: background-color var(--dur-medium) var(--ease-spring-gentle),
+      border-color var(--dur-medium) var(--ease-spring-gentle);
+  }
+
+  .nav__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    text-decoration: none;
+    flex-shrink: 0;
+    padding-left: 0.3rem;
+  }
+  .nav__brand img {
+    display: block;
+    border-radius: 7px;
+  }
+
+  .nav__wordmark {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.04rem;
+    letter-spacing: -0.03em;
+    color: var(--ink-primary);
+    line-height: 1;
+  }
+  .nav__tld {
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+
+  .nav__links {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    padding: 0 0.95rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.91rem;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--ink-secondary);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color var(--dur-fast) var(--ease-spring-snappy),
+      color var(--dur-fast) var(--ease-spring-snappy),
+      border-radius var(--dur-fast) var(--ease-spring-snappy),
+      transform var(--dur-fast) var(--ease-spring-snappy);
+  }
+  .nav__link:hover {
+    background: var(--surface-container-low);
+    color: var(--ink-primary);
+  }
+  .nav__link:active {
+    transform: scale(0.96);
+    border-radius: 12px;
+  }
+  .nav__link--current {
+    background: var(--surface-container);
+    color: var(--ink-primary);
+    font-weight: 600;
+  }
+
+  .nav__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-shrink: 0;
+  }
+
+  .nav__icon-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-subtle);
+    background: var(--surface-elevated);
+    color: var(--ink-secondary);
+    cursor: pointer;
+    transition: background-color var(--dur-fast) var(--ease-spring-snappy),
+      color var(--dur-fast) var(--ease-spring-snappy),
+      border-color var(--dur-fast) var(--ease-spring-snappy),
+      border-radius var(--dur-fast) var(--ease-spring-snappy),
+      transform var(--dur-fast) var(--ease-spring-snappy);
+  }
+  .nav__icon-btn:hover {
+    color: var(--ink-primary);
+    transform: translateY(-1px);
+    border-color: var(--border-strong);
+  }
+  .nav__icon-btn:active {
+    transform: scale(0.94);
+    border-radius: 12px;
+  }
+
+  .nav__menu-btn {
+    display: none;
+  }
+
+  .nav__burger {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 15px;
+    height: 15px;
+  }
+  .nav__burger span {
+    display: block;
+    width: 100%;
+    height: 1.75px;
+    border-radius: 2px;
+    background: currentColor;
+    transform-origin: center;
+    transition: transform var(--dur-fast) var(--ease-spring-snappy);
+  }
+  .nav__menu-btn[aria-expanded='true'] .nav__burger span:first-child {
+    transform: translateY(3.35px) rotate(45deg);
+  }
+  .nav__menu-btn[aria-expanded='true'] .nav__burger span:last-child {
+    transform: translateY(-3.35px) rotate(-45deg);
+  }
+
+  /* Mobile dropdown panel */
+  .mobile-menu {
+    position: absolute;
+    inset-inline: 0;
+    top: calc(100% + 8px);
+    padding: 0.75rem;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--border-subtle);
+    background: var(--surface-elevated);
+    box-shadow: var(--shadow-hover);
+  }
+  .mobile-menu[hidden] {
+    display: none;
+  }
+
+  .mobile-menu__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .mobile-menu__link {
+    display: flex;
+    align-items: center;
+    height: 46px;
+    padding: 0 1rem;
+    border-radius: var(--radius-inner);
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    text-decoration: none;
+    transition: background-color var(--dur-fast) var(--ease-spring-gentle),
+      color var(--dur-fast) var(--ease-spring-gentle);
+  }
+  .mobile-menu__link:hover,
+  .mobile-menu__link--current {
+    background: var(--surface-container-low);
+    color: var(--ink-primary);
+  }
+
+  .mobile-menu__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-top: 0.65rem;
+    padding: 0.75rem 0.85rem 0.25rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .mobile-menu__ext {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    text-decoration: none;
+  }
+  .mobile-menu__ext:hover {
+    color: var(--ink-primary);
+  }
+
+  @media (max-width: 767px) {
+    .site-header {
+      top: 10px;
+    }
+    .nav {
+      padding: 0.4rem 0.55rem 0.4rem 0.7rem;
+      min-height: 52px;
+    }
+    .nav__links,
+    .nav__github {
+      display: none;
+    }
+    .nav__menu-btn {
+      display: inline-grid;
+    }
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-mobile-menu]');
+
+  if (toggle && menu) {
+    const closeMenu = () => {
+      toggle.setAttribute('aria-expanded', 'false');
+      menu.hidden = true;
+    };
+
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!open));
+      menu.hidden = open;
+    });
+
+    menu.querySelectorAll('[data-mobile-link]').forEach((link) => {
+      link.addEventListener('click', closeMenu);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeMenu();
+    });
+
+    document.addEventListener('click', (event) => {
+      const target = event.target as Node | null;
+      if (!menu.hidden && target && !menu.contains(target) && !toggle.contains(target)) {
+        closeMenu();
+      }
+    });
+  }
+</script>

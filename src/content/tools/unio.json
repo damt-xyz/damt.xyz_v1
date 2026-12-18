@@ -1,0 +1,23 @@
+{
+  "name": "Unio",
+  "version": "v0.5.35",
+  "stage": "Beta",
+  "logo": "/logos/unio.svg",
+  "tagline": "Multi-agent AI coding orchestrator",
+  "description": "AI coding agents from different labs working as one team: one lead delegates the work, workers from other labs review it independently, and you keep control. A command-line tool for Linux, with Windows through WSL, plus a local browser dashboard.",
+  "accentColor": "blue",
+  "availability": "available",
+  "openSource": true,
+  "platforms": [
+    "cli",
+    "linux"
+  ],
+  "featured": false,
+  "order": 1,
+  "links": {
+    "website": "https://unio.damt.xyz/",
+    "github": "https://github.com/damt-xyz/unio"
+  },
+  "llmsSummary": "Experimental multi-agent AI coding orchestrator (Beta). Brings AI coding agents from different labs into one team with a local browser dashboard.",
+  "llmsPlatforms": "CLI, Linux (and Windows through WSL)"
+}

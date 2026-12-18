@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="damt.xyz prism mark">
+  <!-- Isometric glass cube: thinking in X, Y, Z. Prismatic tonal faces,
+       readable from 16px up, works on light and dark browser chrome. -->
+  <defs>
+    <linearGradient id="fx" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4D7FFF"/>
+      <stop offset="1" stop-color="#2FA958"/>
+    </linearGradient>
+    <linearGradient id="fy" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2FA958"/>
+      <stop offset="1" stop-color="#F0A23C"/>
+    </linearGradient>
+    <linearGradient id="fz" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F0A23C"/>
+      <stop offset="1" stop-color="#F06055"/>
+    </linearGradient>
+  </defs>
+  <!-- top face (X) -->
+  <path d="M32 5.5 58 19.2 32 32.8 6 19.2Z" fill="url(#fx)" opacity="0.94"/>
+  <!-- left face (Y) -->
+  <path d="M6 19.2 32 32.8 32 58.5 6 44.9Z" fill="url(#fy)" opacity="0.88"/>
+  <!-- right face (Z) -->
+  <path d="M32 32.8 58 19.2 58 44.9 32 58.5Z" fill="url(#fz)" opacity="0.82"/>
+  <!-- glass edge highlights -->
+  <path d="M32 5.5 58 19.2 32 32.8 6 19.2Z" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.2"/>
+  <path d="M6 19.2 32 32.8 32 58.5 6 44.9Z" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1"/>
+  <path d="M32 32.8 58 19.2 58 44.9 32 58.5Z" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1"/>
+</svg>

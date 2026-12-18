@@ -1,0 +1,57 @@
+---
+title: 'Building Local-First Tools in the Open: Notes from Unio, Ocy, and Eqho'
+description: 'What "local-first" actually costs and returns, three lessons from shipping Unio, Ocy, and Eqho, and why offline-first still wins for everyday desktop software.'
+pubDate: 2026-11-22
+category: 'Build Logs'
+accentColor: 'emerald'
+coverImage: '/blog/local-first-notes.webp'
+coverAlt: 'Desktop interfaces of Unio, Ocy, and Eqho running locally on a computer'
+featured: false
+relatedToolId: 'eqho'
+---
+
+import Callout from '../../components/Callout.astro';
+
+Local-first is easy to promise and quietly expensive to keep. Ocy has no
+network code at all, so a promise that the idle animation keeps its 4 MB of
+memory is just arithmetic. Eqho runs Whisper entirely on your machine, which
+means model downloads happen once, on purpose, and everything after that is
+between your microphone and your processor. Unio deliberately runs the agent
+fleet on the machine you already own, with your keys, in front of your eyes.
+
+<Callout accentColor="emerald">
+Update, 3 December 2026: since version 0.3.0, Ocy can send an anonymous daily summary and crash reports, but only if you say yes. Without that it never goes online.
+</Callout>
+
+Three lessons from keeping that promise across very different tools:
+
+**1. Local is a feature you can demonstrate, not a claim.** "No telemetry" is
+best communicated by things a user can check. The Ocy repository documents its
+two file writes. The Eqho dashboard shows the exact model and where it lives.
+Open source closes the loop: anyone can verify that the network permission was
+never requested.
+
+**2. The memory budget is a design constraint, not an afterthought.** A
+break reminder sits in your tray all day, so Ocy draws its exercise cards by
+hand and ships them small: the whole app idles at about 4 MB. Eqho keeps
+voice models on disk until you pick one, so a fresh install does not weigh
+your disk down with 3 GB of Whisper you never asked for. Small numbers take
+discipline, and they are part of the respect the tool owes the machine.
+
+**3. Hotkeys are the interface of the second hundred uses.** Eqho lives or
+dies by one key combination. We spent a full release on nothing but the
+moment between the keypress and the first ripple: models preload, the pill
+breathes before it is ready, and the engine never blocks.
+
+If you're building in the same direction, the local-first checklist that
+stays useful is short enough to memorize:
+
+```text
+1. No implicit network. Every request is user-visible.
+2. Data the user can see, export, and delete in one screen.
+3. The whole tool works on the train, in the basement, and on the plane.
+4. Startups take seconds, sleeps are measured, and idle means idle.
+```
+
+That's the whole philosophy: software that treats your computer as the cloud,
+because for the tools you use every single day, it is.

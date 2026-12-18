@@ -1,0 +1,439 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="About"
+  description="Why damt.xyz builds practical desktop and CLI software, and an open invitation to contribute, maintain, or create new tools together."
+>
+  <section class="about container">
+    {/* No repeated giant "About" H1 — the navbar already highlights About.
+        Lead directly with a real statement. */}
+    <header class="about__header">
+      <h1 class="about__title">
+        Practical software, made to feel good to use.
+      </h1>
+    </header>
+
+    {/* Shortened, calm editorial card — quick to read, links to the blog for deeper essays */}
+    <article class="about__story card">
+      <p>
+        damt.xyz exists to build practical, viable desktop and command-line apps
+        for real daily problems. Small tools should open fast, stay quiet while
+        you work, and run reliably on your own machine without asking for an
+        account or getting in the way.
+      </p>
+      <p>
+        Most of what shaped this work came from software generous people shared
+        with the world. Carrying that torch forward means sharing source code
+        where it makes sense so anyone can see how something works, adjust it, or
+        learn from it, while also leaving room for sustainable releases that let
+        these products keep growing over time.
+      </p>
+      <p>
+        We are open to new ways of working, and generative AI tools are part of
+        how we build, document and maintain our apps.
+      </p>
+      <p class="about__more">
+        For longer notes on our thinking and how the apps are built, read the
+        <a href="/blog">blog →</a>
+      </p>
+    </article>
+
+    {/* Warm welcoming open-door card with Daniel's bigger sign-off + socials inside */}
+    <section class="about__welcome card" aria-labelledby="welcome-title">
+      <div class="about__welcome-body">
+        <h2 id="welcome-title">Everyone is welcome here</h2>
+        <p>
+          Whether you want to report a rough edge, help maintain an existing app,
+          contribute code or translations, or even build a brand-new product
+          aligned with the core ideas of damt.xyz, the door is open. Good
+          software gets better when people who care build alongside each other.
+        </p>
+        <div class="about__welcome-actions">
+          <a class="btn btn-primary btn--sm" href="/contact">Reach out</a>
+          <a
+            class="btn btn-secondary btn--sm"
+            href="https://github.com/damt-xyz"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>GitHub</span>
+            <span class="out" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <footer class="about__signoff">
+        <button type="button" class="about__avatar-btn" data-founder-open aria-haspopup="dialog" aria-controls="founder-dialog" aria-label="More about Daniel Mevit">
+          <img
+            class="about__avatar"
+            src="/daniel-avatar.webp"
+            alt="Daniel Mevit"
+            width="80"
+            height="80"
+            loading="lazy"
+            decoding="async"
+          />
+        </button>
+        <div class="about__signoff-text">
+          <button type="button" class="about__name-btn" data-founder-open aria-haspopup="dialog" aria-controls="founder-dialog"><strong>Daniel Mevit</strong></button>
+          <p class="about__signoff-sub">Started damt.xyz and builds the apps alongside contributors.</p>
+          <ul class="about__socials" role="list" aria-label="Daniel Mevit links">
+            <li>
+              <a href="https://danielmevit.com/" target="_blank" rel="noopener noreferrer" aria-label="Web: danielmevit.com (opens in a new tab)">
+                <svg viewBox="0 0 256 256" width="14" height="14" fill="currentColor" aria-hidden="true">
+                  <path d="M128,24h0A104,104,0,1,0,232,128,104.12,104.12,0,0,0,128,24Zm87.62,96H175.79C174,83.49,159.94,57.67,148.41,42.4A88.19,88.19,0,0,1,215.63,120ZM96.23,136h63.54c-2.31,41.61-22.23,67.11-31.77,77C118.45,203.1,98.54,177.6,96.23,136Zm0-16C98.54,78.39,118.46,52.89,128,43c9.55,9.93,29.46,35.43,31.77,77Zm11.36-77.6C96.06,57.67,82,83.49,80.21,120H40.37A88.19,88.19,0,0,1,107.59,42.4ZM40.37,136H80.21c1.82,36.51,15.85,62.33,27.38,77.6A88.19,88.19,0,0,1,40.37,136Zm108,77.6c11.53-15.27,25.56-41.09,27.38-77.6h39.84A88.19,88.19,0,0,1,148.41,213.6Z"></path>
+                </svg>
+                <span>Web</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/danielmevit/" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 256 256" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"></path></svg>
+                <span>GitHub</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://linktr.ee/danielmevit" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 256 256" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M136,160v72a8,8,0,0,1-16,0V160a8,8,0,0,1,16,0Zm72-64H147.31l42.35-42.34a8,8,0,0,0-11.32-11.32L136,84.69V24a8,8,0,0,0-16,0V84.69L77.66,42.34A8,8,0,0,0,66.34,53.66L108.69,96H48a8,8,0,0,0,0,16h60.69L66.34,154.34a8,8,0,0,0,11.32,11.32L128,115.31l50.34,50.35a8,8,0,0,0,11.32-11.32L147.31,112H208a8,8,0,0,0,0-16Z"></path></svg>
+                <span>Linktree</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </footer>
+
+      <dialog id="founder-dialog" class="founder" aria-labelledby="founder-name">
+        <button type="button" class="founder__close" data-founder-close aria-label="Close"><svg viewBox="0 0 256 256" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"></path></svg></button>
+        <div class="founder__layout">
+          <img class="founder__photo" src="/daniel-avatar.webp" alt="" width="192" height="192" loading="lazy" decoding="async" />
+          <div class="founder__body">
+            <h2 id="founder-name" class="founder__name">Daniel Mevit</h2>
+            <p class="founder__role"><span>Multimedia &amp; product designer</span><span class="founder__sep" aria-hidden="true"> · </span><span>Prague, Czechia</span></p>
+          <p class="founder__bio">
+            Designer with 10+ years of experience in branding, UX/UI, motion graphics and 3D. In the last few years, started
+            exploring AI and using it to build tools and apps. damt.xyz began as an idea to give something back to the
+            open-source community: practical apps with open code, shaped by anyone who wants to take part.
+          </p>
+          <ul class="about__socials founder__links" role="list" aria-label="Daniel Mevit links">
+            <li>
+              <a href="https://danielmevit.com/" target="_blank" rel="noopener noreferrer" aria-label="Web: danielmevit.com (opens in a new tab)">
+                <svg viewBox="0 0 256 256" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M128,24h0A104,104,0,1,0,232,128,104.12,104.12,0,0,0,128,24Zm87.62,96H175.79C174,83.49,159.94,57.67,148.41,42.4A88.19,88.19,0,0,1,215.63,120ZM96.23,136h63.54c-2.31,41.61-22.23,67.11-31.77,77C118.45,203.1,98.54,177.6,96.23,136Zm0-16C98.54,78.39,118.46,52.89,128,43c9.55,9.93,29.46,35.43,31.77,77Zm11.36-77.6C96.06,57.67,82,83.49,80.21,120H40.37A88.19,88.19,0,0,1,107.59,42.4ZM40.37,136H80.21c1.82,36.51,15.85,62.33,27.38,77.6A88.19,88.19,0,0,1,40.37,136Zm108,77.6c11.53-15.27,25.56-41.09,27.38-77.6h39.84A88.19,88.19,0,0,1,148.41,213.6Z"></path></svg>
+                <span>Web</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/danielmevit/" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 256 256" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"></path></svg>
+                <span>GitHub</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://linktr.ee/danielmevit" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 256 256" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M136,160v72a8,8,0,0,1-16,0V160a8,8,0,0,1,16,0Zm72-64H147.31l42.35-42.34a8,8,0,0,0-11.32-11.32L136,84.69V24a8,8,0,0,0-16,0V84.69L77.66,42.34A8,8,0,0,0,66.34,53.66L108.69,96H48a8,8,0,0,0,0,16h60.69L66.34,154.34a8,8,0,0,0,11.32,11.32L128,115.31l50.34,50.35a8,8,0,0,0,11.32-11.32L147.31,112H208a8,8,0,0,0,0-16Z"></path></svg>
+                <span>Linktree</span>
+              </a>
+            </li>
+          </ul>
+          </div>
+        </div>
+      </dialog>
+    </section>
+  </section>
+</BaseLayout>
+
+<style>
+  .about__avatar-btn,
+  .about__name-btn {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    text-align: left;
+  }
+  .about__avatar-btn {
+    display: block;
+    flex-shrink: 0;
+    border-radius: 16px;
+  }
+  .about__name-btn:hover strong {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .about__avatar-btn:focus-visible,
+  .about__name-btn:focus-visible,
+  .founder__close:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+  .founder {
+    margin: auto;
+    width: min(700px, calc(100vw - 32px));
+    max-height: calc(100dvh - 48px);
+    padding: 1.5rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 20px;
+    background: var(--surface-elevated);
+    color: var(--ink-primary);
+    box-shadow: var(--shadow-hover);
+  }
+  .founder::backdrop {
+    background: rgba(14, 14, 16, 0.55);
+  }
+  .founder__close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ink-secondary);
+    cursor: pointer;
+  }
+  .founder__close:hover {
+    color: var(--ink-primary);
+  }
+  .founder__layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+  .founder__body {
+    min-width: 0;
+    padding-top: 0.25rem;
+  }
+  .founder__body .founder__name {
+    padding-right: 2.5rem;
+  }
+  .founder__photo {
+    width: 192px;
+    height: 192px;
+    border-radius: 16px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 1px solid var(--border-subtle);
+  }
+  .founder__name {
+    margin: 0;
+    font-size: 1.25rem;
+    line-height: 1.2;
+  }
+  .founder__role {
+    margin: 0.3rem 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--ink-secondary);
+  }
+  .founder__role span {
+    display: block;
+  }
+  .founder__role .founder__sep {
+    display: none;
+  }
+  @media (max-width: 560px) {
+    .founder__layout {
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .founder__photo {
+      width: 160px;
+      height: 160px;
+    }
+  }
+  .founder__bio {
+    margin: 0.9rem 0 1rem;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: var(--ink-secondary);
+  }
+
+  .about {
+    max-width: 780px;
+    padding-bottom: clamp(3rem, 7vw, 5rem);
+  }
+
+  .about__header {
+    padding-top: clamp(3rem, 7vh, 4.8rem);
+    padding-bottom: 1.9rem;
+  }
+  .about__title {
+    margin: 0;
+    font-size: clamp(2rem, 1.45rem + 2.2vw, 3.1rem);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+  }
+
+  .about__story {
+    padding: 1.75rem 1.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+    margin-bottom: 1.35rem;
+  }
+  .about__story p {
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 1.68;
+    color: var(--ink-secondary);
+  }
+  .about__more {
+    padding-top: 0.35rem;
+    color: var(--ink-muted) !important;
+    font-size: 0.9rem !important;
+  }
+  .about__more a {
+    color: var(--ink-primary);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .about__more a:hover {
+    text-decoration: underline;
+  }
+
+  .about__welcome {
+    padding: 1.85rem 1.9rem;
+    background: var(--surface-container-low);
+    box-shadow: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+  }
+
+  .about__welcome-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  .about__welcome-body h2 {
+    margin: 0;
+    font-size: 1.38rem;
+    letter-spacing: -0.022em;
+  }
+  .about__welcome-body p {
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 1.66;
+    color: var(--ink-secondary);
+    max-width: 60ch;
+  }
+
+  .about__welcome-actions {
+    display: flex;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+    padding-top: 0.35rem;
+  }
+
+  .about__signoff {
+    display: flex;
+    align-items: center;
+    gap: 1.15rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .about__avatar {
+    width: 76px;
+    height: 76px;
+    border-radius: 16px;
+    object-fit: cover;
+    display: block;
+    flex-shrink: 0;
+    border: 1px solid var(--border-subtle);
+  }
+
+  .about__signoff-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.28rem;
+    min-width: 0;
+  }
+  .about__signoff-text strong {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+    line-height: 1.2;
+  }
+  .about__signoff-sub {
+    margin: 0;
+    font-size: 0.87rem;
+    line-height: 1.45;
+    color: var(--ink-muted);
+  }
+
+  .about__socials {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    list-style: none;
+    margin: 0.35rem 0 0 0;
+    padding: 0;
+  }
+  .about__socials a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    height: 28px;
+    padding: 0 0.7rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-subtle);
+    background: var(--surface-elevated);
+    font-family: var(--font-mono);
+    font-size: 0.73rem;
+    line-height: 1;
+    color: var(--ink-secondary);
+    text-decoration: none;
+    transition: color var(--dur-fast) var(--ease-spring-gentle),
+      border-color var(--dur-fast) var(--ease-spring-gentle),
+      transform var(--dur-fast) var(--ease-spring-snappy);
+  }
+  .about__socials a:hover {
+    color: var(--ink-primary);
+    border-color: var(--border-strong);
+    transform: translateY(-1px);
+  }
+
+  @media (max-width: 640px) {
+    .about__story,
+    .about__welcome {
+      padding: 1.35rem 1.25rem;
+    }
+    .about__signoff {
+      align-items: flex-start;
+    }
+    .about__avatar {
+      width: 68px;
+      height: 68px;
+    }
+  }
+</style>
+
+<script>
+  const founder = document.getElementById('founder-dialog') as HTMLDialogElement | null;
+  if (founder) {
+    const HASH = '#daniel-mevit';
+    const open = () => {
+      if (!founder.open) founder.showModal();
+      if (location.hash !== HASH) history.replaceState(null, '', HASH);
+    };
+    document.querySelectorAll('[data-founder-open]').forEach((el) => el.addEventListener('click', open));
+    founder.querySelector('[data-founder-close]')?.addEventListener('click', () => founder.close());
+    founder.addEventListener('click', (e) => { if (e.target === founder) founder.close(); });
+    // closing (×, Esc or a click outside) puts the address back to the About page
+    founder.addEventListener('close', () => {
+      if (location.hash === HASH) history.replaceState(null, '', location.pathname + location.search);
+    });
+    // damt.xyz/about/#daniel-mevit opens the popup directly
+    if (location.hash === HASH) open();
+    window.addEventListener('hashchange', () => { if (location.hash === HASH) open(); });
+  }
+</script>

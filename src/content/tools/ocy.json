@@ -1,0 +1,21 @@
+{
+  "name": "Ocy",
+  "version": "v0.3.0",
+  "logo": "/logos/ocy.svg",
+  "tagline": "Calm eye-break reminder",
+  "description": "A calm break reminder for your eyes on Windows: a short eye exercise in a hand-drawn style every few minutes, a real break every hour, and quiet during fullscreen work. No account, works offline, and nothing is sent unless you say yes.",
+  "accentColor": "emerald",
+  "availability": "available",
+  "openSource": true,
+  "platforms": [
+    "windows"
+  ],
+  "featured": false,
+  "order": 2,
+  "links": {
+    "website": "https://ocy.damt.xyz/",
+    "github": "https://github.com/damt-xyz/ocy",
+    "microsoftStore": "https://apps.microsoft.com/detail/9P0JGC2QK1P9"
+  },
+  "llmsSummary": "Calm eye-break reminder for Windows with short eye exercises in a hand-drawn style, hourly breaks, and fullscreen awareness. No account, works offline; nothing is sent unless you say yes."
+}

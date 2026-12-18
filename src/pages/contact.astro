@@ -1,0 +1,537 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const turnstileSiteKey =
+  import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '0x4AAAAAAGRG0Aa2D5dh4B2k';
+const hasTurnstile = Boolean(turnstileSiteKey);
+
+const topics = [
+  { value: 'support', label: 'App Support & Feedback' },
+  { value: 'community', label: 'Contributing / Building Together' },
+  { value: 'project', label: 'Project / Service Inquiry' },
+  { value: 'hello', label: 'Say Hello' },
+];
+
+const preselect = Astro.url.searchParams.get('topic');
+const initialTopic =
+  preselect === 'project' || preselect === 'support' || preselect === 'community' || preselect === 'hello'
+    ? preselect
+    : 'support';
+---
+
+<BaseLayout
+  title="Contact"
+  description="Get in touch with damt.xyz: email support@damt.xyz for app support, contact@damt.xyz for everything else, report bugs on GitHub, or send a direct message."
+>
+  <section class="contact container">
+    <header class="contact__header">
+      <h1 class="contact__title">Contact</h1>
+      <p class="contact__intro">
+        Reach out by email, open an issue directly on GitHub for app bugs, or
+        send a note using the form.
+      </p>
+    </header>
+
+    <div class="contact__grid">
+      {/* Left: 2 focused cards — (1) Direct email (support + contact together), (2) GitHub issues + form pointer */}
+      <div class="contact__direct">
+        <div class="card contact__channel">
+          <h2 class="contact__subheading">Direct email</h2>
+
+          <div class="contact__email-group">
+            <p class="contact__email-title">App support</p>
+            <p class="contact__desc">
+              Installation help, troubleshooting, and questions about any app.
+            </p>
+            <div class="contact__email-row">
+              <a class="contact__email" href="mailto:support@damt.xyz">support@damt.xyz</a>
+              <button type="button" class="btn btn-secondary btn--sm contact__copy-btn" data-copy-email="support@damt.xyz">
+                <span class="contact__copy-default">Copy</span>
+                <span class="contact__copy-done" hidden>
+                  <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3.2 8.4 6.5 11.7 12.8 4.8"></path>
+                  </svg>
+                  <span>Copied</span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <hr class="contact__divider" />
+
+          <div class="contact__email-group">
+            <p class="contact__email-title">Everything else</p>
+            <p class="contact__desc">
+              Collaborations, new product ideas, services, or saying hello.
+            </p>
+            <div class="contact__email-row">
+              <a class="contact__email" href="mailto:contact@damt.xyz">contact@damt.xyz</a>
+              <button type="button" class="btn btn-secondary btn--sm contact__copy-btn" data-copy-email="contact@damt.xyz">
+                <span class="contact__copy-default">Copy</span>
+                <span class="contact__copy-done" hidden>
+                  <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3.2 8.4 6.5 11.7 12.8 4.8"></path>
+                  </svg>
+                  <span>Copied</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card contact__channel contact__channel--grow">
+          <h2 class="contact__subheading">Issues &amp; specific requests</h2>
+          <a
+            class="contact__route-link"
+            href="https://github.com/damt-xyz"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="contact__route-head">
+              <span>Report an issue on GitHub</span>
+              <span aria-hidden="true">↗</span>
+            </span>
+            <span class="contact__route-desc">
+              Bug reports, rough edges, and feature ideas for any app go straight to its repository.
+            </span>
+          </a>
+          <p class="contact__form-hint">
+            Have something specific, private, or a product idea you would rather
+            discuss directly? Use the <strong>Send a message</strong> form on the
+            right and it will land straight in our inbox.
+          </p>
+        </div>
+      </div>
+
+      {/* Right: the form — Turnstile-protected, accessible, inline states */}
+      <form class="card contact__form" id="contact-form" method="post" action="/api/contact" novalidate>
+        <h2 class="contact__subheading">Send a message</h2>
+
+        <div class="contact__field">
+          <label class="contact__label" for="cf-name">Name</label>
+          <input
+            class="contact__input"
+            id="cf-name"
+            name="name"
+            type="text"
+            autocomplete="name"
+            required
+            maxlength="120"
+            placeholder="Your name"
+          />
+        </div>
+
+        <div class="contact__field">
+          <label class="contact__label" for="cf-email">Email</label>
+          <input
+            class="contact__input"
+            id="cf-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+            maxlength="200"
+            placeholder="you@example.com"
+          />
+        </div>
+
+        <div class="contact__field">
+          <label class="contact__label" for="cf-topic">Topic</label>
+          <select class="contact__input" id="cf-topic" name="topic">
+            {topics.map((t) => (
+              <option value={t.value} selected={t.value === initialTopic}>{t.label}</option>
+            ))}
+          </select>
+        </div>
+
+        <div class="contact__field contact__field--grow">
+          <label class="contact__label" for="cf-message">Message</label>
+          <textarea
+            class="contact__input contact__input--area"
+            id="cf-message"
+            name="message"
+            rows="6"
+            required
+            minlength="10"
+            maxlength="4000"
+            placeholder="How can we help?"
+          ></textarea>
+        </div>
+
+        {hasTurnstile && (
+          <div
+            class="contact__turnstile cf-turnstile"
+            data-sitekey={turnstileSiteKey}
+            data-theme="auto"
+            data-appearance="interaction-only"
+          ></div>
+        )}
+
+        <div class="contact__actions">
+          <button class="btn btn-primary contact__send" type="submit" data-send>
+            <span class="contact__send-label" data-send-label>Send message</span>
+          </button>
+          <p class="contact__status contact__status--ok" role="status" data-status-ok hidden>
+            Sent. Thanks for writing, replies usually land within a couple of days.
+          </p>
+          <p class="contact__status contact__status--err" role="alert" data-status-err hidden></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  {hasTurnstile && (
+    <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" defer async></script>
+  )}
+</BaseLayout>
+
+<style>
+  .contact__header {
+    padding-top: clamp(3.5rem, 8vh, 5.5rem);
+    padding-bottom: 2.3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    max-width: 60ch;
+  }
+  .contact__title { margin: 0; }
+  .contact__intro { margin: 0; color: var(--ink-secondary); font-size: 1.06rem; line-height: 1.62; }
+
+  .contact__grid {
+    display: grid;
+    grid-template-columns: 0.94fr 1.06fr;
+    gap: 1.35rem;
+    padding-bottom: 4rem;
+    align-items: stretch;
+  }
+  .contact__grid > * {
+    min-width: 0;
+  }
+
+  .contact__direct {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .contact__subheading {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-muted);
+    margin: 0 0 1rem 0;
+  }
+
+  .contact__channel,
+  .contact__form {
+    padding: 1.65rem 1.7rem;
+  }
+
+  .contact__channel--grow {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .contact__email-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+  .contact__email-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .contact__desc {
+    margin: 0 0 0.35rem 0;
+    color: var(--ink-secondary);
+    font-size: 0.91rem;
+    line-height: 1.55;
+  }
+
+  .contact__divider {
+    border: none;
+    border-top: 1px solid var(--border-subtle);
+    margin: 1.25rem 0;
+  }
+
+  .contact__email-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+  .contact__email {
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 0.85rem;
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
+    line-height: 1;
+    background: var(--surface-container-low);
+    color: var(--ink-primary);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-badge);
+    text-decoration: none;
+    transition: border-color var(--dur-fast) var(--ease-spring-gentle),
+      background-color var(--dur-fast) var(--ease-spring-gentle);
+  }
+  .contact__email:hover {
+    border-color: var(--border-strong);
+    background: var(--surface-container);
+  }
+
+  .contact__copy-btn {
+    min-width: 84px;
+  }
+  .contact__copy-done {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    line-height: 1;
+  }
+  .contact__copy-done[hidden],
+  .contact__copy-default[hidden] {
+    display: none;
+  }
+  .contact__copy-btn.is-copied {
+    background: var(--ink-primary);
+    color: var(--surface-canvas);
+    border-color: var(--ink-primary);
+  }
+
+  .contact__route-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 0.95rem 1.05rem;
+    border-radius: var(--radius-inner);
+    background: var(--surface-container-low);
+    border: 1px solid var(--border-subtle);
+    text-decoration: none;
+    color: var(--ink-primary);
+    transition: background-color var(--dur-fast) var(--ease-spring-gentle),
+      border-color var(--dur-fast) var(--ease-spring-gentle),
+      transform var(--dur-fast) var(--ease-spring-gentle);
+  }
+  .contact__route-link:hover {
+    background: var(--surface-container);
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
+  }
+  .contact__route-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .contact__route-desc {
+    color: var(--ink-muted);
+    font-weight: 400;
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+
+  .contact__form-hint {
+    margin: 1rem 0 0;
+    color: var(--ink-secondary);
+    font-size: 0.89rem;
+    line-height: 1.6;
+  }
+  .contact__form-hint strong {
+    color: var(--ink-primary);
+    font-weight: 600;
+  }
+
+  .contact__form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    height: 100%;
+  }
+
+  .contact__field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .contact__field--grow {
+    flex: 1;
+  }
+  .contact__label {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+  }
+
+  .contact__input {
+    font-family: var(--font-body);
+    font-size: 0.96rem;
+    color: var(--ink-primary);
+    background: var(--surface-container-low);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-inner);
+    padding: 0.72rem 0.95rem;
+    transition: border-color var(--dur-fast) var(--ease-spring-gentle),
+      box-shadow var(--dur-fast) var(--ease-spring-gentle),
+      background-color var(--dur-fast) var(--ease-spring-gentle);
+  }
+  .contact__input::placeholder {
+    color: var(--ink-muted);
+    opacity: 1;
+  }
+  .contact__input:focus {
+    outline: none;
+    border-color: var(--ink-primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ink-primary) 12%, transparent);
+    background: var(--surface-elevated);
+  }
+  .contact__input--area {
+    resize: vertical;
+    min-height: 140px;
+    flex: 1;
+  }
+  select.contact__input {
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, var(--ink-muted) 50%),
+      linear-gradient(135deg, var(--ink-muted) 50%, transparent 50%);
+    background-position: calc(100% - 20px) 55%, calc(100% - 15px) 55%;
+    background-size: 5px 5px;
+    background-repeat: no-repeat;
+    padding-right: 2.6rem;
+  }
+
+  .contact__turnstile { margin-top: 0.2rem; }
+
+  .contact__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-top: 0.4rem;
+  }
+
+  .contact__status {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    padding: 0.7rem 0.95rem;
+    border-radius: var(--radius-badge);
+  }
+  .contact__status--ok {
+    color: var(--ink-primary);
+    background: var(--surface-container-low);
+    border: 1px solid var(--border-strong);
+  }
+  .contact__status--err {
+    color: var(--on-container-coral);
+    background: var(--container-coral);
+  }
+
+  .contact__send[aria-busy='true'] {
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  @media (max-width: 880px) {
+    .contact__grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-email]').forEach((btn) => {
+    let timer = 0;
+    btn.addEventListener('click', async () => {
+      const addr = btn.dataset.copyEmail ?? '';
+      const def = btn.querySelector<HTMLElement>('.contact__copy-default');
+      const done = btn.querySelector<HTMLElement>('.contact__copy-done');
+      try {
+        await navigator.clipboard.writeText(addr);
+        if (def) def.hidden = true;
+        if (done) done.hidden = false;
+        btn.classList.add('is-copied');
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          if (def) def.hidden = false;
+          if (done) done.hidden = true;
+          btn.classList.remove('is-copied');
+        }, 2000);
+      } catch {
+        /* clipboard blocked: mailto link is directly beside the button */
+      }
+    });
+  });
+
+  const widget = document.querySelector('.cf-turnstile');
+  window.addEventListener('damt:theme-change', (event) => {
+    const theme = (event as CustomEvent<{ theme: string }>).detail?.theme;
+    if (widget) widget.setAttribute('data-theme', theme === 'dark' ? 'dark' : 'light');
+  });
+
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const sendBtn = document.querySelector<HTMLButtonElement>('[data-send]');
+  const sendLabel = document.querySelector<HTMLElement>('[data-send-label]');
+  const okBox = document.querySelector<HTMLElement>('[data-status-ok]');
+  const errBox = document.querySelector<HTMLElement>('[data-status-err]');
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    okBox?.setAttribute('hidden', '');
+    errBox?.setAttribute('hidden', '');
+
+    const payload: Record<string, string> = {};
+    data.forEach((value, key) => { payload[key] = String(value); });
+
+    sendBtn?.setAttribute('aria-busy', 'true');
+    if (sendLabel) sendLabel.textContent = 'Sending…';
+
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const result = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        error?: string;
+        fieldErrors?: Record<string, string>;
+      };
+
+      if (res.ok && result.ok) {
+        if (okBox) okBox.hidden = false;
+        form.reset();
+        (window as unknown as { turnstile?: { reset?: () => void } }).turnstile?.reset?.();
+      } else {
+        const fieldMsg = result.fieldErrors ? Object.values(result.fieldErrors)[0] : undefined;
+        if (errBox) {
+          errBox.textContent =
+            fieldMsg ??
+            result.error ??
+            `Something went wrong (${res.status}). Email support@damt.xyz for app support or contact@damt.xyz for everything else.`;
+          errBox.hidden = false;
+        }
+        if (res.status === 403) {
+          (window as unknown as { turnstile?: { reset?: () => void } }).turnstile?.reset?.();
+        }
+      }
+    } catch {
+      if (errBox) {
+        errBox.textContent =
+          'Connection interrupted. Try again in a moment, or email support@damt.xyz or contact@damt.xyz directly.';
+        errBox.hidden = false;
+      }
+    } finally {
+      sendBtn?.removeAttribute('aria-busy');
+      if (sendLabel) sendLabel.textContent = 'Send message';
+    }
+  });
+</script>

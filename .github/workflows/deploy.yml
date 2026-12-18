@@ -1,0 +1,95 @@
+# Deploy damt.xyz to Cloudflare (Worker "damt-xyz").
+#
+# - Every push to `dev` (the only branch, and the default) builds and deploys the site.
+# - Once a day it rebuilds, so the app versions on the catalog (read from each app's
+#   latest GitHub release at build time, src/lib/releases.ts) follow new releases. The
+#   daily run deploys only when the result differs from the live site.
+# - "Run workflow" on the Actions tab deploys by hand.
+#
+# Needs two repository secrets: CLOUDFLARE_API_TOKEN ("Edit Cloudflare Workers" token)
+# and CLOUDFLARE_ACCOUNT_ID.
+name: Deploy damt.xyz
+
+on:
+  push:
+    branches: [dev]
+    paths-ignore:
+      - '*.md'
+      - 'docs/**'
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          npm run build 2>&1 | tee build.log
+
+      # Every tool with a GitHub link must have printed "[releases] <repo>: vX.Y.Z from GitHub",
+      # and no "using the tool JSON version" fallback may appear anywhere. Otherwise (GitHub
+      # unreachable on some page, or the messages changed) the build used older
+      # fallback versions from the tool JSON files: never deploy that. Fails closed. The daily
+      # run just skips; a push run fails so the change is not silently left out (re-run it).
+      - name: Check the versions came from GitHub
+        id: versions
+        shell: bash
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          expected=$(grep -l '"github"' src/content/tools/*.json | wc -l)
+          got=$(grep -oE '\[releases\] [^ :]+: v[0-9]+\.[0-9]+\.[0-9]+ from GitHub' build.log | awk '{print $2}' | sort -u | wc -l || true)
+          echo "Versions read from GitHub: $got of $expected"
+          fallback=0
+          grep -q "using the tool JSON version" build.log && fallback=1
+          if [ "$expected" -eq 0 ] || [ "$got" -ne "$expected" ] || [ "$fallback" -eq 1 ]; then
+            if [ "$EVENT" = "schedule" ]; then
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              echo "::notice::Not every app version came from GitHub ($got of $expected confirmed, fallback used: $fallback); skipping today's deploy."
+            else
+              echo "::error::Not every app version came from GitHub ($got of $expected confirmed, fallback used: $fallback); not deploying older versions. Re-run this workflow."
+              exit 1
+            fi
+          fi
+
+      - name: Skip the daily run when nothing changed
+        id: same
+        if: github.event_name == 'schedule' && steps.versions.outputs.skip != 'true'
+        shell: bash
+        run: |
+          set -uo pipefail
+          if curl -fsS --max-time 20 https://damt.xyz/llms.txt | cmp -s - dist/client/llms.txt; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::The live site already shows these versions; nothing to deploy."
+          fi
+
+      - name: Deploy to Cloudflare
+        if: steps.versions.outputs.skip != 'true' && steps.same.outputs.skip != 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler deploy --keep-vars

@@ -1,0 +1,42 @@
+{
+  "name": "damt.xyz",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "damt.xyz — independent software & open-source tools brand hub. Astro + Tailwind, Material 3 Expressive dual-theme, deployed on Cloudflare Workers Static Assets.",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "astro": "astro",
+    "cfdev": "wrangler dev"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^13.7.0",
+    "@astrojs/mdx": "^6.0.3",
+    "@astrojs/rss": "^4.0.19",
+    "@astrojs/sitemap": "^3.7.1",
+    "@fontsource/dm-sans": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.0",
+    "@tailwindcss/vite": "^4.1.14",
+    "astro": "^6.0.8",
+    "tailwindcss": "^4.1.14"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.59.0"
+  },
+  "allowScripts": {
+    "workerd@1.20261117.1": true,
+    "workerd@1.20261123.1": true,
+    "esbuild@0.27.4": true,
+    "esbuild@0.28.2": true,
+    "sharp@0.34.5": true,
+    "sharp@0.35.5": true
+  }
+}

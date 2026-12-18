@@ -1,0 +1,25 @@
+{
+  "name": "Vecto",
+  "version": "v0.4.4",
+  "logo": "/logos/vecto.png",
+  "tagline": "Local image-to-SVG tracer",
+  "description": "Image-to-vector converter that turns PNG and JPG into clean, editable SVG with exact circles, true straight lines, and sub-pixel edges. A fast Windows app, plus a full-featured command-line tool for Linux and macOS.",
+  "accentColor": "amber",
+  "availability": "available",
+  "openSource": true,
+  "platforms": [
+    "windows",
+    "linux",
+    "macos",
+    "cli"
+  ],
+  "featured": false,
+  "order": 4,
+  "links": {
+    "website": "https://vecto.damt.xyz/",
+    "github": "https://github.com/damt-xyz/vecto",
+    "microsoftStore": "https://apps.microsoft.com/detail/9PM61P4NC8J2"
+  },
+  "llmsSummary": "Local image-to-vector converter turning PNG and JPG into clean, editable SVG with exact circles, straight lines, and sub-pixel edges.",
+  "llmsPlatforms": "Windows app; Linux and macOS CLI"
+}

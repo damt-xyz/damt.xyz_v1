@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page not found" description="This page does not exist on damt.xyz.">
+  <section class="nf container">
+    <div class="nf__inner">
+      <p class="nf__mark">404</p>
+      <h1 class="nf__title">Page not found.</h1>
+      <p class="nf__text">
+        The page you tried to open does not exist, moved, or has not been built.
+        You can head back to the tool catalog or browse recent blog posts.
+      </p>
+      <div class="nf__actions">
+        <a class="btn btn-primary" href="/">Back to the tools</a>
+        <a class="btn btn-secondary" href="/blog">Read the blog</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf {
+    min-height: 62dvh;
+    display: grid;
+    place-items: center;
+    padding-top: clamp(3.5rem, 9vh, 6rem);
+  }
+  .nf__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.15rem;
+    max-width: 48ch;
+  }
+  .nf__mark {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    letter-spacing: 0.08em;
+  }
+  .nf__title { margin: 0; font-size: clamp(2.2rem, 5vw, 3.4rem); }
+  .nf__text { margin: 0; color: var(--ink-secondary); font-size: 1.05rem; line-height: 1.65; }
+  .nf__actions { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 0.4rem; }
+</style>

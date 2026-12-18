@@ -1,0 +1,37 @@
+---
+// Callout — calm neutral tonal container for blog articles (no bright green/blue pills).
+interface Props {
+  accentColor?: 'blue' | 'coral' | 'emerald' | 'amber';
+}
+const { accentColor = 'blue' } = Astro.props;
+---
+
+<aside class:list={['callout', `callout--${accentColor}`]}>
+  <span class="callout__dot" aria-hidden="true"></span>
+  <div class="callout__body"><slot /></div>
+</aside>
+
+<style>
+  .callout {
+    display: flex;
+    gap: 0.85rem;
+    align-items: flex-start;
+    margin: 1.6em 0;
+    padding: 1.05rem 1.25rem;
+    border-radius: var(--radius-inner);
+    background: var(--surface-container-low);
+    border: 1px solid var(--border-subtle);
+    color: var(--ink-primary);
+    transition: background-color var(--dur-medium) var(--ease-spring-gentle);
+  }
+
+  .callout__dot {
+    flex-shrink: 0;
+    width: 7px;
+    height: 7px;
+    margin-top: 0.56em;
+    border-radius: 50%;
+    background: var(--ink-muted);
+  }
+  .callout__body :global(p) { margin: 0; line-height: 1.62; font-size: 0.96rem; color: var(--ink-secondary); }
+</style>

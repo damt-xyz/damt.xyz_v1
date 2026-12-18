@@ -1,0 +1,38 @@
+{
+  // damt.xyz — Cloudflare Worker + Static Assets (reference deployment config).
+  //
+  // Static-first: everything in ./dist/client is served directly from
+  // Cloudflare's edge. Only requests that don't match an asset reach the
+  // Worker entry at ./dist/server/entry.mjs (built by @astrojs/cloudflare
+  // with vite). In practice that is POST /api/contact and nothing else.
+  //
+  // Note: astro.config.mjs points @astrojs/cloudflare at wrangler.dev.jsonc,
+  // which generates dist/server/wrangler.json for `wrangler deploy`. Keep
+  // bindings and vars mirrored between both files.
+  "name": "damt-xyz",
+  "compatibility_date": "2026-10-01",
+  "main": "./dist/server/entry.mjs",
+  "assets": {
+    "directory": "./dist/client",
+    "binding": "ASSETS"
+  },
+  "observability": {
+    "enabled": true
+  },
+  "send_email": [
+    {
+      "name": "CONTACT_EMAIL",
+      "allowed_destination_addresses": [
+        "support@damt.xyz",
+        "contact@damt.xyz"
+      ]
+    }
+  ],
+  "vars": {
+    "PUBLIC_TURNSTILE_SITE_KEY": "0x4AAAAAAGRG0Aa2D5dh4B2k",
+    "CONTACT_FROM_EMAIL": "no-reply@damt.xyz",
+    "CONTACT_FROM_NAME": "damt.xyz"
+  }
+  // Secrets (set with `wrangler secret put ...`, documented in .env.example):
+  //   TURNSTILE_SECRET_KEY
+}

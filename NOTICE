@@ -1,0 +1,12 @@
+damt.xyz
+Copyright 2026 damt.xyz and contributors
+
+The Apache License 2.0 in the LICENSE file covers the source code of this repository.
+
+It does not grant any rights to:
+- the damt.xyz name and the names and logos of its products (Apache-2.0 section 6),
+  including the files in public/brand and public/logos;
+- the text and images of the blog articles (src/content/blog, public/blog);
+- photographs of people on the site.
+
+Third-party components keep their own licences, for example the icon licence in public/licenses.

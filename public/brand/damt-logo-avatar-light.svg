@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="damt.xyz avatar light">
+  <defs>
+    <linearGradient id="fx" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4D7FFF"/>
+      <stop offset="1" stop-color="#2FA958"/>
+    </linearGradient>
+    <linearGradient id="fy" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2FA958"/>
+      <stop offset="1" stop-color="#F0A23C"/>
+    </linearGradient>
+    <linearGradient id="fz" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F0A23C"/>
+      <stop offset="1" stop-color="#F06055"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="#FAF9F6"/>
+  <g transform="translate(256 256) scale(6.35) translate(-32 -32)">
+    <path d="M32 5.5 58 19.2 32 32.8 6 19.2Z" fill="url(#fx)" opacity="0.94"/>
+    <path d="M6 19.2 32 32.8 32 58.5 6 44.9Z" fill="url(#fy)" opacity="0.88"/>
+    <path d="M32 32.8 58 19.2 58 44.9 32 58.5Z" fill="url(#fz)" opacity="0.82"/>
+    <path d="M32 5.5 58 19.2 32 32.8 6 19.2Z" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M6 19.2 32 32.8 32 58.5 6 44.9Z" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1" stroke-linejoin="round"/>
+    <path d="M32 32.8 58 19.2 58 44.9 32 58.5Z" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1" stroke-linejoin="round"/>
+  </g>
+</svg>

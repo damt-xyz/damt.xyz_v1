@@ -1,0 +1,107 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+{/* Intentionally understated, calm, and high-trust. This page is linked in
+    the FOOTER ONLY: no header entry, no pop-up energy. */}
+<BaseLayout
+  title="Services"
+  description="Alongside open-source tools, occasional select collaborations on product and UX design, fast Astro and Cloudflare web builds, and local-first tool prototyping."
+>
+  <section class="services container">
+    <header class="services__header">
+      <h1 class="services__title">Work together</h1>
+      <p class="services__intro">
+        damt.xyz is first a home for open-source tools. Occasionally, when the
+        fit is right, we take on focused collaborations in product design, fast
+        web engineering, and tool prototyping.
+      </p>
+    </header>
+
+    <div class="services__grid">
+      <article class="card service">
+        <span class="service__num" aria-hidden="true">01</span>
+        <h2 class="service__title">Product &amp; UX Design</h2>
+        <p class="service__text">
+          Design systems, interfaces, and product workflows grounded in clarity,
+          practical ergonomics, and calm hierarchy that serves the user instead
+          of getting in the way.
+        </p>
+      </article>
+
+      <article class="card service">
+        <span class="service__num" aria-hidden="true">02</span>
+        <h2 class="service__title">Custom Web Craft</h2>
+        <p class="service__text">
+          Fast, static-first Astro and Cloudflare web experiences: clear
+          architecture, responsive layout, clean typography, and lean edge
+          deployment without bloated templates.
+        </p>
+      </article>
+
+      <article class="card service">
+        <span class="service__num" aria-hidden="true">03</span>
+        <h2 class="service__title">Software &amp; Tool Prototyping</h2>
+        <p class="service__text">
+          From early concept to a working cross-platform MVP: the same
+          local-first engineering behind the damt.xyz catalog, handed over with
+          clean, readable source code.
+        </p>
+      </article>
+    </div>
+
+    <div class="services__cta">
+      <a class="btn btn-primary" href="/contact?topic=project">Start a conversation</a>
+      <a class="btn btn-secondary" href="mailto:contact@damt.xyz">contact@damt.xyz</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .services__header {
+    padding-top: clamp(3.5rem, 8vh, 5.5rem);
+    padding-bottom: 2.5rem;
+    max-width: 60ch;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+  .services__title { margin: 0; }
+  .services__intro { margin: 0; color: var(--ink-secondary); font-size: 1.08rem; line-height: 1.65; }
+
+  .services__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    align-items: stretch;
+    padding-bottom: 2.6rem;
+  }
+
+  .service {
+    padding: 1.85rem 1.7rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    height: 100%;
+  }
+  .service__num {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+    letter-spacing: 0.08em;
+  }
+  .service__title { margin: 0; font-size: 1.24rem; letter-spacing: -0.018em; line-height: 1.25; }
+  .service__text { margin: 0; color: var(--ink-secondary); font-size: 0.95rem; line-height: 1.68; flex: 1; }
+
+  .services__cta {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    padding-bottom: 4rem;
+  }
+
+  @media (max-width: 900px) {
+    .services__grid { grid-template-columns: 1fr; }
+  }
+</style>

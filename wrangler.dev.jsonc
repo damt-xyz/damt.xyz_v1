@@ -1,0 +1,31 @@
+{
+  // Worker config read by @astrojs/cloudflare's @cloudflare/vite-plugin
+  // (via configPath in astro.config.mjs) during both `astro dev` AND
+  // `astro build` (which emits dist/server/wrangler.json for `wrangler deploy`).
+  //
+  // Deliberately has no `main` or `assets` block here — the Cloudflare Vite
+  // plugin synthesizes `main: "entry.mjs"` and `assets: { directory: "../client" }`
+  // into dist/server/wrangler.json automatically at build time.
+  //
+  // Local secrets go in .dev.vars (git-ignored):
+  //   TURNSTILE_SECRET_KEY
+  "name": "damt-xyz",
+  "compatibility_date": "2026-10-01",
+  "observability": {
+    "enabled": true
+  },
+  "send_email": [
+    {
+      "name": "CONTACT_EMAIL",
+      "allowed_destination_addresses": [
+        "support@damt.xyz",
+        "contact@damt.xyz"
+      ]
+    }
+  ],
+  "vars": {
+    "PUBLIC_TURNSTILE_SITE_KEY": "0x4AAAAAAGRG0Aa2D5dh4B2k",
+    "CONTACT_FROM_EMAIL": "no-reply@damt.xyz",
+    "CONTACT_FROM_NAME": "damt.xyz"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Laydown",
+  "version": "v0.4.7",
+  "logo": "/logos/laydown.png",
+  "tagline": "PDF press-sheet imposition",
+  "description": "Lays PDF pages out on the press sheet: n-up, booklets with correct page order and creep, printer marks, trim and bleed. Pages stay vector-sharp, everything runs on your machine, and the preview is the real printed sheet.",
+  "accentColor": "blue",
+  "availability": "available",
+  "openSource": true,
+  "platforms": [
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "featured": false,
+  "order": 5,
+  "links": {
+    "website": "https://laydown.damt.xyz/",
+    "github": "https://github.com/damt-xyz/laydown",
+    "microsoftStore": "https://apps.microsoft.com/detail/9NK737K3435N"
+  },
+  "llmsSummary": "Local PDF press-sheet imposition tool for n-up layouts, booklets with creep compensation, printer marks, trim, and bleed."
+}

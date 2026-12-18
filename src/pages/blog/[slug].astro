@@ -1,0 +1,240 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ToolCard from '../../components/ToolCard.astro';
+import '../../components/Callout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+
+const relatedTool = d.relatedToolId
+  ? (await getCollection('tools')).find((t) => t.id === d.relatedToolId)
+  : undefined;
+
+const dateFmt = d.pubDate.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+const updatedFmt = d.updatedDate?.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+
+const words = (post.body ?? '').trim().split(/\s+/).length;
+const minutes = Math.max(2, Math.round(words / 220));
+
+const articleUrl = new URL(`/blog/${post.id}/`, Astro.site).toString();
+const articleJsonLd = {
+  '@type': 'BlogPosting',
+  '@id': `${articleUrl}#article`,
+  headline: d.title,
+  description: d.description,
+  datePublished: d.pubDate.toISOString(),
+  ...(d.updatedDate ? { dateModified: d.updatedDate.toISOString() } : {}),
+  articleSection: d.category,
+  ...(d.coverImage ? { image: new URL(d.coverImage, Astro.site).toString() } : {}),
+  author: {
+    '@type': 'Person',
+    name: 'Daniel Mevit',
+    url: 'https://github.com/danielmevit/',
+  },
+  publisher: { '@id': 'https://damt.xyz/#organization' },
+  mainEntityOfPage: articleUrl,
+};
+---
+
+<BaseLayout
+  title={d.title}
+  description={d.description}
+  ogType="article"
+  ogImage={d.coverImage ?? '/og-damt.jpg'}
+  jsonLd={articleJsonLd}
+>
+  <article class="post">
+    <header class="post__header container">
+      <a class="post__back" href="/blog">← All posts</a>
+      <p class="post__meta">
+        <span class="chip">{d.category}</span>
+        <span class="post__meta-text">{dateFmt} · {minutes} min read</span>
+      </p>
+      <h1 class="post__title">{d.title}</h1>
+      <p class="post__desc">{d.description}</p>
+      {updatedFmt && <p class="post__updated">Updated {updatedFmt}</p>}
+    </header>
+
+    {d.coverImage && (
+      <figure class="post__cover container">
+        <img
+          src={d.coverImage}
+          alt={d.coverAlt ?? ''}
+          width="1400"
+          height="788"
+          loading="eager"
+          decoding="async"
+        />
+      </figure>
+    )}
+
+    <div class="post__body container">
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+
+    <aside class="post__related">
+      <div class="container post__related-inner">
+        <h2 class="post__related-title">From the catalog</h2>
+        {relatedTool ? (
+          <ToolCard tool={relatedTool} />
+        ) : (
+          <div class="card post__related-fallback">
+            <p>
+              Browse the current apps on damt.xyz, follow progress on GitHub, or
+              reach out if you want to contribute or build something together.
+            </p>
+            <div class="post__related-actions">
+              <a class="btn btn-primary btn--sm" href="/#tools">Explore tools</a>
+              <a
+                class="btn btn-secondary btn--sm"
+                href="https://github.com/danielmevit/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>GitHub</span>
+                <span class="out" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        )}
+      </div>
+    </aside>
+  </article>
+</BaseLayout>
+
+<style>
+  .post__header {
+    padding-top: clamp(3.5rem, 8vh, 5.5rem);
+    padding-bottom: 1.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+    max-width: 780px;
+  }
+
+  .post__back {
+    align-self: flex-start;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    text-decoration: none;
+    transition: color var(--dur-fast) var(--ease-spring-gentle);
+  }
+  .post__back:hover {
+    color: var(--ink-primary);
+  }
+
+  .post__meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin: 0;
+  }
+  .post__meta-text {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+  }
+
+  .post__title {
+    margin: 0;
+    letter-spacing: -0.032em;
+    line-height: 1.08;
+  }
+
+  .post__desc {
+    margin: 0;
+    font-size: 1.14rem;
+    color: var(--ink-secondary);
+    max-width: 62ch;
+    line-height: 1.62;
+  }
+
+  .post__updated {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+  }
+
+  .post__cover {
+    max-width: 900px;
+    margin-block: 0.4rem 2.2rem;
+  }
+  .post__cover img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-card);
+  }
+
+  .post__body {
+    padding-bottom: 2rem;
+  }
+  .post__body .prose {
+    margin-inline: auto;
+  }
+
+  .post__related {
+    background: var(--surface-canvas);
+    border-top: 1px solid var(--border-subtle);
+    padding-block: 3rem 1.5rem;
+    margin-top: 2.5rem;
+    transition: background-color var(--dur-medium) var(--ease-spring-gentle);
+  }
+
+  .post__related-inner {
+    max-width: 780px;
+  }
+  .post__related-title {
+    font-size: 0.75rem;
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-muted);
+    font-weight: 500;
+    margin: 0 0 1.2rem 0;
+  }
+
+  .post__related-fallback {
+    padding: 1.7rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+  .post__related-fallback p {
+    margin: 0;
+    color: var(--ink-secondary);
+    line-height: 1.65;
+  }
+  .post__related-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+</style>

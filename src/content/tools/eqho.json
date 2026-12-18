@@ -1,0 +1,26 @@
+{
+  "name": "Eqho",
+  "version": "v0.9.5",
+  "logo": "/logos/eqho.svg",
+  "tagline": "Offline Whisper voice dictation",
+  "description": "Offline voice-to-text dictation: press a hotkey, speak, and the text appears in any app. Whisper runs on your own computer, so your voice never leaves it, with NVIDIA, AMD and Intel graphics acceleration on Windows and a full offline voice model picker.",
+  "accentColor": "coral",
+  "availability": "available",
+  "openSource": true,
+  "platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "featured": false,
+  "order": 3,
+  "links": {
+    "website": "https://eqho.damt.xyz/",
+    "github": "https://github.com/damt-xyz/eqho",
+    "microsoftStore": "https://apps.microsoft.com/search/publisher?name=damt.xyz&hl=en-US"
+  },
+  "llmsSummary": "Offline voice-to-text dictation powered locally by Whisper with NVIDIA, AMD, and Intel GPU acceleration on Windows.",
+  "llmsPlatforms": "Windows, Linux, macOS",
+  "siteLanguages": 35,
+  "llmsStore": "in certification, listed soon on the publisher page: https://apps.microsoft.com/search/publisher?name=damt.xyz&hl=en-US"
+}
