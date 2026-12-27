@@ -5,7 +5,7 @@ Brand hub and software catalog for **damt.xyz** — practical, local-first deskt
 - **Website:** [https://damt.xyz](https://damt.xyz)
 - **GitHub:** [https://github.com/damt-xyz](https://github.com/damt-xyz)
 - **Microsoft Store:** [damt.xyz publisher page](https://apps.microsoft.com/search/publisher?name=damt.xyz&hl=en-US&gl=CZ)
-- **Contact:** `support@damt.xyz` (app support) · `contact@damt.xyz` (general & collaborations)
+- **Contact:** `support@damt.xyz` (app support) · `dev@damt.xyz` (development & security reports) · `contact@damt.xyz` (general & collaborations)
 
 ---
 
@@ -66,7 +66,7 @@ Every release is listed in [`CHANGELOG.md`](./CHANGELOG.md).
 
 ## Contributing and security
 
-Issues and pull requests are welcome. Workflow runs for pull requests from outside contributors start only after a maintainer approves them, and deployment secrets are never available to pull requests. Please report security problems privately to `contact@damt.xyz`.
+Issues and pull requests are welcome. Workflow runs for pull requests from outside contributors start only after a maintainer approves them, and deployment secrets are never available to pull requests. Please report security problems privately to `dev@damt.xyz`.
 
 ## Licence
 
