@@ -24,5 +24,6 @@ Fast to open, quiet while you work, and built to stay useful.
 Whether you want to report a rough edge, help maintain an existing app, contribute code or translations, or build a new tool aligned with `damt.xyz`, feel free to jump in or reach out.
 
 - **App support:** `support@damt.xyz`
+- **Development:** `dev@damt.xyz` (code, pull requests, security reports)
 - **Everything else:** `contact@damt.xyz` (or [damt.xyz/contact](https://damt.xyz/contact))
 - **Notes & releases:** [damt.xyz/blog](https://damt.xyz/blog)
